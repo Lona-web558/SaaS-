@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Tenant CRM</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar-crm d-flex align-items-center justify-content-between">
+  <span class="brand-mark">tenant<span class="accent">crm</span>._ <span class="text-muted-crm mono-sm" id="orgSlugTag"></span></span>
+  <div class="d-flex align-items-center gap-3">
+    <span class="mono-sm text-muted-crm" id="userTag"></span>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <aside class="sidebar-crm p-3" style="width: 220px;">
+    <nav class="nav flex-column">
+      <a class="nav-link active" data-view="overview" href="#">→ Overview</a>
+      <a class="nav-link" data-view="team" href="#">→ Team</a>
+      <a class="nav-link" data-view="audit" href="#" id="auditNavLink">→ Audit log</a>
+      <a class="nav-link" data-view="settings" href="#">→ Settings</a>
+    </nav>
+  </aside>
+
+  <main class="flex-fill p-4">
+
+    <!-- OVERVIEW -->
+    <section id="view-overview">
+      <h2 class="h4 mb-1">Overview</h2>
+      <p class="text-muted-crm mono-sm mb-4">Your organization at a glance.</p>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card-crm p-3">
+            <p class="mono-sm text-muted-crm mb-1">Plan</p>
+            <p class="stat-num mb-0" id="statPlan">—</p>
+            <span class="badge-role badge-plan" id="planBadge"></span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-crm p-3">
+            <p class="mono-sm text-muted-crm mb-1">Seats used</p>
+            <p class="stat-num mb-0" id="statSeats">—</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-crm p-3">
+            <p class="mono-sm text-muted-crm mb-1">Your role</p>
+            <p class="stat-num mb-0" id="statRole" style="font-size:1.4rem;">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-crm">
+        <div class="card-header-crm">Recent activity</div>
+        <div class="table-responsive">
+          <table class="table table-crm mb-0">
+            <thead><tr><th>Person</th><th>Last active</th></tr></thead>
+            <tbody id="activityBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="view-team" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h4 mb-1">Team</h2>
+          <p class="text-muted-crm mono-sm mb-0">Everyone in your workspace.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" id="inviteBtn">+ Invite person</button>
+      </div>
+
+      <div class="card-crm mb-3" id="inviteForm" style="display:none;">
+        <div class="card-header-crm">New invite</div>
+        <div class="p-3">
+          <div class="row g-2">
+            <div class="col-md-4"><input class="form-control form-control-crm" id="inviteName" placeholder="Full name"></div>
+            <div class="col-md-4"><input class="form-control form-control-crm" id="inviteEmail" type="email" placeholder="Email"></div>
+            <div class="col-md-2">
+              <select class="form-select form-select-crm" id="inviteRole">
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-outline-cyan w-100" id="sendInviteBtn">Send</button></div>
+          </div>
+          <div id="inviteResult" class="mono-sm mt-2"></div>
+        </div>
+      </div>
+
+      <div class="card-crm">
+        <div class="table-responsive">
+          <table class="table table-crm mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Verified</th><th>Last active</th><th></th></tr></thead>
+            <tbody id="teamBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="view-audit" style="display:none;">
+      <h2 class="h4 mb-1">Audit log</h2>
+      <p class="text-muted-crm mono-sm mb-4">Who did what, and when. Admins and owners only.</p>
+      <div class="card-crm">
+        <div class="table-responsive">
+          <table class="table table-crm mb-0">
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" style="display:none;">
+      <h2 class="h4 mb-1">Settings</h2>
+      <p class="text-muted-crm mono-sm mb-4">Organization name and subscription plan.</p>
+
+      <div class="card-crm mb-3">
+        <div class="card-header-crm">Organization name</div>
+        <div class="p-3 d-flex gap-2">
+          <input class="form-control form-control-crm" id="orgNameInput">
+          <button class="btn btn-outline-cyan" id="saveOrgNameBtn">Save</button>
+        </div>
+      </div>
+
+      <div class="card-crm">
+        <div class="card-header-crm">Subscription plan</div>
+        <div class="p-3">
+          <div class="row g-3" id="planCards"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="api.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

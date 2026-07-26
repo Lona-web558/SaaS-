@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0a0e13;
+  --surface: #121821;
+  --surface-alt: #171f29;
+  --border: #232d38;
+  --text: #e7ecef;
+  --text-muted: #7c8a96;
+  --gold: #d9b45c;
+  --gold-dim: #8f7638;
+  --cyan: #3ad6dc;
+  --danger: #e0575c;
+  --success: #3fd68f;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--gold); }
+
+::selection { background: var(--gold); color: #0a0e13; }
+
+/* ---------- Terminal chrome (signature element) ---------- */
+.term-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.term-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.term-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.term-dot.red { background: #e0575c; }
+.term-dot.yellow { background: #d9b45c; }
+.term-dot.green { background: #3fd68f; }
+.term-path { margin-left: auto; opacity: 0.7; }
+
+.prompt-line { color: var(--cyan); }
+.prompt-line .path { color: var(--gold); }
+.cursor-blink {
+  display: inline-block; width: 8px; height: 1em; background: var(--cyan);
+  margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: text-bottom;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Nav ---------- */
+.navbar-crm {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 1.5rem;
+}
+.brand-mark {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+.brand-mark .accent { color: var(--cyan); }
+
+/* ---------- Buttons ---------- */
+.btn-gold {
+  background: var(--gold); color: #14100a; border: 1px solid var(--gold);
+  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+}
+.btn-gold:hover { background: #e6c273; color: #14100a; }
+.btn-outline-cyan {
+  background: transparent; color: var(--cyan); border: 1px solid var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+.btn-outline-cyan:hover { background: var(--cyan); color: #071417; }
+.btn-ghost {
+  background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-muted); }
+
+/* ---------- Cards / surfaces ---------- */
+.card-crm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card-crm .card-header-crm {
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ---------- Forms ---------- */
+.form-control-crm, .form-select-crm {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  border-radius: var(--radius);
+}
+.form-control-crm:focus, .form-select-crm:focus {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 0.2rem rgba(58, 214, 220, 0.15);
+}
+label.form-label-crm {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ---------- Badges ---------- */
+.badge-role { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.3em 0.6em; border-radius: 4px; }
+.badge-owner { background: rgba(217,180,92,0.15); color: var(--gold); border: 1px solid var(--gold-dim); }
+.badge-admin { background: rgba(58,214,220,0.12); color: var(--cyan); border: 1px solid rgba(58,214,220,0.4); }
+.badge-member { background: rgba(124,138,150,0.12); color: var(--text-muted); border: 1px solid var(--border); }
+.badge-plan { background: rgba(217,180,92,0.1); color: var(--gold); border: 1px solid var(--gold-dim); font-size: 0.7rem; }
+
+/* ---------- Table ---------- */
+.table-crm {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  font-size: 0.88rem;
+}
+.table-crm thead th {
+  text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 600;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar-crm {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  min-height: calc(100vh - 60px);
+}
+.sidebar-crm .nav-link {
+  color: var(--text-muted);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.15rem;
+}
+.sidebar-crm .nav-link.active,
+.sidebar-crm .nav-link:hover {
+  background: var(--surface-alt);
+  color: var(--gold);
+}
+
+/* ---------- Landing hero ---------- */
+.hero-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217,180,92,0.08), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(58,214,220,0.08), transparent 45%),
+    var(--bg);
+}
+.eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cyan); font-weight: 600;
+}
+.grid-fade {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+/* ---------- Utility ---------- */
+.text-muted-crm { color: var(--text-muted); }
+.text-gold { color: var(--gold); }
+.text-cyan { color: var(--cyan); }
+.border-dim { border-color: var(--border) !important; }
+.mono-sm { font-size: 0.82rem; }
+.stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.1rem; font-weight: 700; color: var(--gold); }
+.divider-dim { border-top: 1px solid var(--border); }
+
+.toast-crm {
+  position: fixed; top: 1rem; right: 1rem; z-index: 2000;
+  background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.75rem 1rem; font-size: 0.85rem; min-width: 260px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.toast-crm.success { border-color: var(--success); color: var(--success); }
+.toast-crm.error { border-color: var(--danger); color: var(--danger); }
